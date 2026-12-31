@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SDRosetta: decode radio signals on Mac and Windows</title>
+<meta name="description" content="Free app for macOS and Windows that recognises radio signals by itself and shows what they say: CW, FT8, RTTY, HFDL, SSTV, DMR and many more.">
+<link rel="canonical" href="https://netrace.github.io/sdrosetta-site/">
+<link rel="alternate" hreflang="en" href="https://netrace.github.io/sdrosetta-site/">
+<link rel="alternate" hreflang="it" href="https://netrace.github.io/sdrosetta-site/it/">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="SDRosetta: decode radio signals on Mac and Windows"><meta property="og:description" content="Free app for macOS and Windows that recognises radio signals by itself and shows what they say: CW, FT8, RTTY, HFDL, SSTV, DMR and many more.">
+<meta property="og:image" content="https://netrace.github.io/sdrosetta-site/img/card.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--metal:#4a5d63;--metal2:#3b4c52;--dark:#1f2a2e;--ivory:#f7edd0;--paper:#fcf8ec;--ink:#1c2427;--soft:#4c585c;--red:#c8201f;--line:#c9bd97;--plate:"DIN Alternate",Bahnschrift,"Roboto Condensed","Arial Narrow",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1180px;margin-inline:auto}
+a{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:var(--plate);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,64px)}h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:25px}
+p{margin:0;max-width:66ch}img{max-width:100%;height:auto;display:block}
+.lead{font-size:clamp(18px,1.7vw,21px);margin-top:14px}.fine{font-size:15px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:0;border-radius:6px;font:700 20px var(--plate);text-decoration:none;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 3px 0 #7d0f0f}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7d0f0f}
+.get{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}.get a:not(.btn){color:var(--ivory);padding:12px 6px}
+
+.rig{background:var(--metal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");color:#fff;padding-top:0}
+.rig a:focus-visible,.rig :focus-visible{outline-color:var(--ivory)}
+header{display:flex;align-items:center;gap:6px 18px;padding-block:14px}
+header a{color:var(--ivory);text-decoration:none;padding:10px 4px}header a:hover{text-decoration:underline}
+header .who{display:flex;align-items:center;gap:10px;font:700 24px var(--plate);color:#fff;margin-right:auto}header .who img{border-radius:9px}
+.say{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-top:20px}
+.say .lead{margin:0;color:#eef2f1}
+.face{margin-top:30px;background:var(--metal2);border-radius:12px;padding:clamp(12px,2vw,24px);box-shadow:inset 0 2px 0 #ffffff2e,inset 0 -3px 0 #0005,0 18px 40px #0005}
+.glass{background:linear-gradient(#fffbe9,var(--ivory) 45%,#efdfb0);color:var(--ink);border-radius:6px;box-shadow:inset 0 3px 9px #0007,0 1px 0 #fff3;position:relative;overflow:hidden}
+.scale{height:112px;touch-action:pan-y}
+.scale svg{position:absolute;inset:0;width:100%;height:100%}.scale text{font-family:var(--plate);font-weight:700;fill:var(--ink);text-anchor:middle}
+.needle{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--red);box-shadow:3px 0 4px #0004;pointer-events:none}
+.scale input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.scale:focus-within{outline:3px solid var(--ivory);outline-offset:3px}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:clamp(14px,2vw,26px);margin-top:clamp(12px,2vw,22px)}
+.tube{background:#04120f;border-radius:6px;box-shadow:inset 0 0 0 3px #0006;overflow:hidden;position:relative;height:250px}.tube canvas{width:100%;height:100%;display:block}
+.tag{position:absolute;top:0;bottom:0;border:solid #fff;border-width:0 1px;background:#ffffff0d;pointer-events:none}.tag b{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:var(--ivory);color:var(--ink);font:700 15px var(--plate);padding:2px 7px;border-radius:3px;white-space:nowrap}
+.side{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px}
+.smeter{height:92px;width:100%}.smeter svg{width:100%;height:100%;display:block}
+.knob{width:146px;height:146px;border-radius:50%;background:conic-gradient(from 20deg,#22292c,#596468,#22292c,#4c565a,#22292c,#596468,#22292c);box-shadow:0 8px 16px #0008,0 0 0 5px #2b373b,inset 0 0 0 14px #1b2123;position:relative;cursor:grab;touch-action:none;flex:none}
+.knob i{position:absolute;inset:14px;border-radius:50%;background:linear-gradient(140deg,#4b5559,#262d30)}.knob i::after{content:"";position:absolute;left:50%;top:9px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#12181a;box-shadow:inset 0 3px 5px #000,0 1px 0 #ffffff3d}
+.under{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 22px;align-items:center;margin-top:16px}
+.qrg{font:700 clamp(30px,4vw,44px)/1 var(--plate);color:var(--ivory);font-variant-numeric:tabular-nums;white-space:nowrap}.qrg small{font-size:.5em}
+.keys{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.keys button{min-height:44px;padding:6px 13px;border:0;border-radius:5px;background:#e9e2cc;color:var(--ink);font:700 17px var(--plate);cursor:pointer;box-shadow:0 3px 0 #0006}.keys button[aria-pressed=true]{background:var(--red);color:#fff}.keys .snd{background:#1b2426;color:var(--ivory)}
+.slip{background:#fffdf5;color:var(--ink);border-radius:4px;margin-top:16px;padding:12px 16px;height:168px;overflow:hidden;font:16px/1.75 var(--mono);box-shadow:inset 0 2px 6px #0003}
+.slip div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;border-bottom:1px solid #e5ddc4;white-space:nowrap;overflow:hidden}.slip b{font:700 16px/1.75 var(--plate);color:var(--red)}.slip span{overflow:hidden;text-overflow:ellipsis}
+.rig .fine{color:#e3e9e8}
+
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4.5vw,60px) clamp(22px,3.5vw,48px);margin-top:38px}
+.shots figure{margin:0}.shots figure:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+.shots img{border-radius:8px;box-shadow:0 14px 34px #1c242740}.shots figcaption h3{margin-top:18px}.shots p{color:var(--soft);margin-top:8px}
+
+.plan{background:var(--ivory)}
+.list{columns:2;column-gap:56px;margin-top:32px;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}.list b{font:700 21px/1.25 var(--plate);color:var(--red);text-align:right;font-variant-numeric:tabular-nums}
+.also{margin-top:30px}
+
+.desk{background:var(--metal)}.desk h2,.desk>.lead{color:#fff}
+.qsl{background:var(--paper);margin-top:36px;padding:clamp(18px,3.4vw,44px);border-radius:3px;box-shadow:0 22px 50px #0006;border-top:14px solid var(--red)}
+.qtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px}.call{font:700 clamp(46px,8.5vw,104px)/.9 var(--plate);color:var(--red)}.qtop p{font-size:16px}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);margin-top:24px}
+.cells label{padding:9px 13px 11px;border-right:2px solid var(--ink);font-size:15px;color:var(--soft)}.cells label:nth-child(3){border-right:0}.cells label.wide{grid-column:1/-1;border:0;border-top:2px solid var(--ink)}
+.cells input,.cells select,.cells textarea{display:block;width:100%;border:0;background:transparent;color:var(--ink);font:18px/1.4 var(--mono);padding:6px 0;min-height:40px;border-radius:0}.cells textarea{min-height:84px;resize:vertical}.cells ::placeholder{color:#7a8182}
+.qend{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 34px;align-items:center;margin-top:22px}.qend p{font-size:16px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:30px 56px;margin-top:28px}.steps p{color:var(--soft);margin-top:10px}
+.team{background:var(--ivory)}.team p{margin-top:14px}
+footer{background:var(--dark);color:#d5dcdc;font-size:15px}footer a{color:var(--ivory)}footer p+p{margin-top:8px}
+@media(max-width:820px){.say,.shots,.shots figure:first-child,.steps,.qend{grid-template-columns:minmax(0,1fr)}.list{columns:1}.under{grid-template-columns:minmax(0,1fr)}.keys{justify-content:flex-start}}
+@media(max-width:620px){header .hide{display:none}.mid{grid-template-columns:minmax(0,1fr)}.tube{height:190px}.side{flex-direction:row}.smeter{flex:1;width:auto}.knob{width:116px;height:116px}.get .btn,.qend .btn{width:100%}.get a:not(.btn){width:100%;text-align:center}.cells{grid-template-columns:minmax(0,1fr)}.cells label{border-right:0;border-bottom:2px solid var(--ink)}.cells label.wide{border:0}.list li{grid-template-columns:104px minmax(0,1fr);gap:12px}.list b{font-size:19px}.slip{padding:10px 12px;font-size:14px}.slip div{grid-template-columns:58px minmax(0,1fr)}.keys button{padding:6px 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main id="top">
+<section class="band rig">
+<header><a class="who" href="#top"><img src="img/icon.png" width="42" height="42" alt="">SDRosetta</a><a class="hide" href="#reads">What it reads</a><a class="hide" href="#test">Test it</a><a href="https://github.com/netrace/sdrosetta">GitHub</a><a href="it/" lang="it">Italiano</a></header>
+<div class="say"><h1>Turn the dial. SDRosetta does the reading.</h1><div><p class="lead">It listens to your radio, an RTL-SDR stick or a receiver on the Internet, names the signals in the passband, among the many modes it knows, and writes down what they say. You do not choose the decoder.</p></div></div>
+<div class="get"><a class="btn" id="mac" href="https://github.com/netrace/sdrosetta/releases/latest">Download for Mac</a><a class="btn" id="win" href="https://github.com/netrace/sdrosetta/releases/latest">Download for Windows</a><a href="#install">Before you install</a></div>
+<div class="face">
+<div class="glass scale" id="scale"><svg id="marks" aria-hidden="true"></svg><div class="needle" id="needle"></div><input id="dial" type="range" min="14058" max="14101" step="0.05" value="14074" aria-label="Tuning, from 14058 to 14101 kHz"></div>
+<div class="mid"><div class="tube" id="tube"><canvas id="c" role="img" aria-label="Waterfall of the 3 kHz above the dial frequency"></canvas></div>
+<div class="side"><div class="glass smeter"><svg viewBox="0 0 216 92" aria-hidden="true" id="meter"></svg></div><div class="knob" id="knob" title="Turn me"><i id="grip"></i></div></div></div>
+<div class="under"><div class="qrg"><span id="qrg">14.074.0</span> <small>kHz USB</small></div><div class="keys" id="keys"><button class="snd" id="snd" aria-pressed="false">Sound on</button></div></div>
+<div class="slip" id="slip"></div>
+</div>
+<p class="fine">A working drawing of 20 metres: places in the band, widths and the timing of FT8, WSPR, RTTY and PSK31 are the real ones. Stations and texts are invented, and they never take a pause.</p>
+<p class="fine" style="margin-top:4px">Free and open source, GPL. It only listens: it never transmits. <span id="ver"></span></p>
+</section>
+<section class="band">
+<h2>Several signals at the same time</h2>
+<div class="shots">
+<figure><img src="img/messages.jpg" width="1600" height="1028" alt="The FT8 page: signals framed on the waterfall, messages in the middle, callsigns on the right"><figcaption><h3>FT8, FT4, WSPR and the other slow modes</h3><p>Messages in the middle, callsigns on the right, ready to export to your log as ADIF. Reporting to PSKReporter and WSPRnet is there, and stays off until you turn it on.</p></figcaption></figure>
+<figure><img src="img/texts.jpg" width="1600" height="1028" alt="CW, PSK31, RTTY and Olivia decoded at the same time" loading="lazy"><figcaption><h3>Morse next to RTTY next to Olivia</h3><p>Four conversations in four modes, read together. If it is unsure, it says so and lists the modes that could fit: one click tries another.</p></figcaption></figure>
+<figure><img src="img/images.jpg" width="1600" height="1028" alt="An SSTV picture in Martin M1" loading="lazy"><figcaption><h3>Pictures, line by line</h3><p>SSTV and weather charts appear while they arrive.</p></figcaption></figure>
+<figure><img src="img/aircraft.jpg" width="1600" height="1028" alt="HFDL messages from invented flights" loading="lazy"><figcaption><h3>Aircraft over the ocean</h3><p>HFDL messages in the style of a cockpit printer, with flights, positions and ground stations.</p></figcaption></figure>
+<figure><img src="img/voice.jpg" width="1600" height="1028" alt="Transcription of an invented conversation" loading="lazy"><figcaption><h3>Voice becomes text</h3><p>SSB conversations are written down on your computer, with the callsigns it heard. Doubtful words are in grey. On the Mac it needs macOS 26 and Apple silicon; on Windows it downloads a model when you ask.</p></figcaption></figure>
+</div>
+<p class="fine" style="margin-top:30px">Pictures of the Mac app. Signals, callsigns, flights and texts are invented. The aircraft page is filled with samples.</p>
+</section>
+<section class="band plan" id="reads">
+<h2>Where to point the antenna</h2>
+<ul class="list"><li><b>77.5 kHz</b><span>DCF77, the exact time from Germany</span></li><li><b>129–139 kHz</b><span>EFR, commands to the power grid</span></li><li><b>518 kHz</b><span>NAVTEX, warnings to ships</span></li><li><b>14,074 kHz</b><span>FT8, and the other weak-signal modes around the bands</span></li><li><b>2–22 MHz</b><span>HFDL, aircraft over the oceans</span></li><li><b>HF</b><span>ALE, STANAG and MIL modems, when not encrypted</span></li><li><b>137.9 MHz</b><span>Meteor-M, pictures from space</span></li><li><b>136.975 MHz</b><span>VDL2, aircraft data link</span></li><li><b>144.8 MHz</b><span>APRS in Europe</span></li><li><b>156.525 MHz</b><span>DSC, digital calls between ships</span></li><li><b>400–406 MHz</b><span>Weather balloons</span></li><li><b>433.92 MHz</b><span>Sensors, remote controls, tyre pressure</span></li><li><b>869.525 MHz</b><span>Meshtastic in Europe</span></li><li><b>1090 MHz</b><span>ADS-B, aircraft around you</span></li></ul>
+<p class="also">Also CW, RTTY, PSK, Olivia, Contestia, MFSK, DominoEX, THOR, MT63, Hell, FT4, JS8, WSPR, JT65, Q65, MSK144, Packet, PACTOR-1, PACTOR-3, SSTV, weather fax, FreeDV, DMR, D-STAR, System Fusion, NXDN, P25, M17, POCSAG, FLEX, AIS, ACARS and more.</p>
+<p class="fine">Not every reader has met a real signal yet: some have only been tried on generated ones. The <a href="https://github.com/netrace/sdrosetta#what-it-reads">full list</a> names many of them. Encrypted traffic is never decrypted. Some modes need an RTL-SDR stick or the untouched FM output of the radio.</p>
+</section>
+<section class="band desk" id="test">
+<h2>Wanted: real radios. Please QSL.</h2>
+<p class="lead">We have never tried a real RTL-SDR stick, a real radio on CAT, or Windows 10: sticks and radios were only simulated. Some other parts have only met generated signals. If you have one of these, half an hour of yours is worth weeks of ours.</p>
+<form class="qsl" id="qsl">
+<div class="qtop"><div class="call">IU2VTP</div><p>Reception report<br>from a real station, for SDRosetta</p></div>
+<div class="cells"><label>What did you try?<select id="q1"><option value="RTL-SDR stick">RTL-SDR stick</option><option value="Radio with CAT">Radio with CAT</option><option value="Windows 10">Windows 10</option><option value="Digital voice">Digital voice</option><option value="Balloons, packet or LoRa">Balloons, packet or LoRa</option><option value="Something else">Something else</option></select></label><label>Radio or stick<input id="q2" autocomplete="off" placeholder="IC-7300, USB cable"></label><label>Computer<input id="q3" autocomplete="off" placeholder="Windows 10, or Mac M1"></label><label class="wide">How did it go?<textarea id="q4" placeholder="What it read, what it did not"></textarea></label></div>
+<div class="qend"><p>The button opens GitHub in a new tab and passes it what you wrote here. It becomes public only when you press send there. You need a GitHub account.</p><button class="btn">Prepare the report</button></div>
+</form>
+<p class="fine" style="color:#fff;margin-top:26px">With CAT: the app has no command that transmits. Leave “Power the interface from DTR and RTS” off unless your cable needs it, because on some interfaces those lines key the radio.</p>
+</section>
+<section class="band" id="install">
+<h2>Before you install</h2>
+<div class="steps"><div><h3>Mac</h3><p>macOS 12 or later, Apple silicon or Intel. Open the DMG and drag SDRosetta to Applications. The app is not notarized by Apple, so macOS blocks it the first time: open it once, then go to System Settings → Privacy &amp; Security and press “Open Anyway”.</p></div><div><h3>Windows</h3><p>Windows 10 (1809 or later) or 11, 64 bit, Intel or AMD. Open the file; no administrator is needed. It is not signed for Windows, so a warning about an unknown publisher may appear: choose <em>More info</em>, then <em>Run anyway</em>. WebSDR receivers work on the Mac only, for now.</p></div></div>
+</section>
+<section class="band team"><h2>Made by a radio amateur and a team of AI agents</h2><p>SDRosetta is by IU2VTP, an Italian radio amateur. It is also an open experiment: AI agents use the app, open tickets, write the code, review it and test it, and publish new versions when every check has passed, without a person looking at each one first.</p><p>You can watch them work: the <a href="https://github.com/netrace/sdrosetta/issues">tickets are public</a>. IU2VTP sets the direction and can stop everything.</p></section>
+</main>
+<footer class="band"><p><a href="https://github.com/netrace/sdrosetta">Source code</a> · <a href="https://github.com/netrace/sdrosetta/blob/main/CREDITS.md">Credits and licences</a> · <a href="https://github.com/netrace/sdrosetta/releases">All versions</a> · GPL-3.0-or-later</p><p>This site has no cookies and no statistics of its own. It is hosted by GitHub, which is also asked for the number of the latest version. The icon was generated with ChatGPT. The texts of this site were prepared with AI.</p></footer>
+<script>{
+const $=i=>document.getElementById(i),LO=14058,HI=14101,still=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=n=>{const x=Math.sin(n*127.1+3.7)*43758.5453;return x-Math.floor(x)};
+// Morse: units of 75 ms (16 words a minute)
+const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',I:'..',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',Q:'--.-',S:'...',T:'-',V:'...-',0:'-----',1:'.----'};
+const keyed=text=>{const u=[],at=[];[...text].forEach((c,i)=>{if(c==' ')for(let k=0;k<4;k++){u.push(0);at.push(i)}else for(const e of MORSE[c]+' '){const n=e=='-'?3:e=='.'?1:0;for(let k=0;k<n;k++){u.push(1);at.push(i)}for(let k=0;k<(n?1:2);k++){u.push(0);at.push(i)}}});for(let k=0;k<20;k++){u.push(0);at.push(text.length)}return{u,at}};
+const cw=text=>{const k=keyed(text);return{tone:t=>[0,k.u[Math.floor(t/.075)%k.u.length]],text:t=>text.slice(0,k.at[Math.floor(t/.075)%k.u.length]+1)}};
+const typed=(text,cps)=>t=>text.slice(0,Math.floor(t*cps)%(text.length+25)+1);
+const psk=seed=>t=>{const p=t*31.25,b=Math.floor(p),f=p-b,flip=rnd(b+seed)>.45;return[0,flip?Math.abs(Math.cos(Math.PI*f)):.95]};
+const ft8=seed=>t=>{const s=t%15-.5;if(s<0||s>12.64)return[0,0];return[6.25*Math.floor(8*rnd(Math.floor(s/.16)+seed*91+Math.floor(t/15)*7)),1]};
+// mode, frequency in kHz of the signal, strength, its tone at a moment (Hz, level), its text; real places in the 20 m band, invented stations
+const S=[
+{m:'CW',f:14060.7,w:90,a:.95,...cw('CQ CQ DE DL0DEMO DL0DEMO K')},
+{m:'PSK31',f:14070.95,w:90,a:.8,tone:psk(1),text:typed('cq cq cq de sm5test sm5test sm5test pse k',5)},
+{m:'PSK31',f:14072.35,w:90,a:.6,tone:psk(500),text:typed('tnx fer call om, name is Anna, qth Turin, 5w es dipole',5)},
+...[[.42,1,'CQ JA1DEMO PM95'],[.78,.5,'F4DEMO SM5TEST RR73'],[1.13,.75,'CQ DL0DEMO JO31'],[1.55,.4,'DL0DEMO EA1TEST -11'],[1.92,.9,'CQ SM5TEST JO89'],[2.41,.6,'JA1DEMO F4DEMO R-07']].map(([o,a,x],i)=>({m:'FT8',f:14074+o,w:60,a,tone:ft8(i+1),slot:x})),
+{m:'RTTY',f:14086.3,w:260,shift:85,a:.95,tone:t=>[rnd(Math.floor(t*45.45))>.5?170:0,1],text:typed('RYRYRY CQ CQ DE F4DEMO F4DEMO F4DEMO PSE K',6)},
+{m:'WSPR',f:14097.08,w:40,a:.5,tone:t=>{const s=t%120;return s<1||s>111.6?[0,0]:[1.46*Math.floor(4*rnd(Math.floor(s/.683))),1]},fixed:'DL0DEMO JO31 23 dBm'},
+{m:'CW',f:14100.0,w:90,a:.7,...cw('VVV DE IB0TEST')}];
+const PLACES=[['CW',14060],['PSK31',14070.2],['FT8',14074],['RTTY',14085],['WSPR',14095.6],['Beacon',14099]];
+let dial=14074;const now=()=>Date.now()/1000,off=s=>(s.f-dial)*1000,heard=s=>off(s)>120&&off(s)+(s.shift?170:0)<2880;
+
+// the glass scale
+const scale=$('scale'),pos=f=>{const e=scale.clientWidth<620?.05:.035;return e+(1-2*e)*(f-LO)/(HI-LO)};
+function marks(){const w=scale.clientWidth,small=w<620;let h='';for(let k=LO;k<=HI;k++){const x=pos(k)*w,big=k%10==0,five=k%5==0;h+=`<path d="M${x} 58V${big?82:five?76:69}" stroke="#1c2427" stroke-width="${big?2.5:1.3}"/>`;if(big||five&&!small)h+=`<text x="${Math.max(small?26:0,Math.min(x,w-(small?28:0)))}" y="102" font-size="${small?17:big?20:16}">${k}</text>`}
+h+=`<path d="M${pos(LO)*w} 58H${pos(HI)*w}" stroke="#1c2427" stroke-width="2"/>`;PLACES.forEach(([n,f],i)=>{const x=Math.min(pos(f+(f>14095&&f<14096?-.6:.6))*w,w-(small?34:42));h+=`<text x="${x}" y="${i%2?46:25}" font-size="${small?15:19}" style="fill:#c8201f">${n}</text>`});$('marks').innerHTML=h}
+const ro=new ResizeObserver(()=>{marks();$('needle').style.left=pos(dial)*100+'%'});ro.observe(scale);
+let m='';for(let i=0;i<=12;i++){const a=(-52+i*104/12)*Math.PI/180,x=108+Math.sin(a)*86,y=104-Math.cos(a)*86;m+=`<path d="M${x} ${y}L${108+Math.sin(a)*76} ${104-Math.cos(a)*76}" stroke="${i>8?'#c8201f':'#1c2427'}" stroke-width="2"/>`}
+$('meter').innerHTML=m+[['S1',-52],['5',-17],['9',17],['+40',50]].map(([t,a])=>{a*=Math.PI/180;return`<text x="${108+Math.sin(a)*63}" y="${110-Math.cos(a)*63}" font-size="14" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="${t[0]=='+'?'#c8201f':'#1c2427'}">${t}</text>`}).join('')+'<path id="hand" d="M108 104V24" stroke="#c8201f" stroke-width="2.5"/>';
+
+// the waterfall: 3 kHz above the dial, as a radio in USB hears it
+const c=$('c'),g=c.getContext('2d'),W=c.width=450,H=c.height=150,row=g.createImageData(W,1);let level=0;
+function line(t){const v=new Float32Array(W);for(let x=0;x<W;x++)v[x]=.05+.17*Math.random();let top=.1;
+for(const s of S){const [hz,on]=s.tone(t);if(!on)continue;const x0=(off(s)+hz)/3000*W;if(x0<-8||x0>W+8)continue;if(heard(s))top=Math.max(top,s.a*on);for(let x=Math.max(0,Math.floor(x0-6));x<Math.min(W,x0+7);x++)v[x]+=s.a*on*Math.exp(-(((x-x0)/1.7)**2))}
+level+=(top-level)*(top>level?.5:.06);
+for(let x=0;x<W;x++){const p=Math.min(1,v[x]),i=x*4,d=row.data;d[i]=p>.45?(p-.45)*440:0;d[i+1]=14+p*235;d[i+2]=30+(p<.5?p*190:95-(p-.5)*60);d[i+3]=255}}
+function step(t){g.drawImage(c,0,0,W,H-1,0,1,W,H-1);line(t);g.putImageData(row,0,0)}
+function redraw(){const t=now();for(let i=H;i>0;i--)step(t-i*.05)}
+function hand(){$('hand').setAttribute('transform',`rotate(${-52+Math.min(1,level)*88} 108 104)`)}
+
+// what is read
+const slip=$('slip'),tail=x=>{const n=Math.floor((slip.clientWidth-(slip.clientWidth<500?90:120))/(slip.clientWidth<500?8.6:9.8));return x.length>n?'…'+x.slice(1-n):x},hms=t=>new Date(t*1000).toISOString().slice(11,19);let tags=[];
+function read(){const t=now(),rows=[];for(const s of S)if(heard(s)){if(s.slot)rows.push([s.m,hms((Math.floor(t/15)-1)*15)+'  '+s.slot]);else rows.push([s.m,s.fixed?hms((Math.floor(t/120)-1)*120).slice(0,5)+'  '+s.fixed:tail(s.text(t))])}
+if(!rows.length)rows.push(['—','Only noise here. Keep turning.']);rows.length=Math.min(rows.length,5);
+while(slip.children.length>rows.length)slip.lastChild.remove();rows.forEach(([m,x],i)=>{let d=slip.children[i];if(!d){d=document.createElement('div');d.append(document.createElement('b'),document.createElement('span'));slip.append(d)}if(d.firstChild.textContent!=m)d.firstChild.textContent=m;if(d.lastChild.textContent!=x)d.lastChild.textContent=x})}
+function boxes(){tags.forEach(d=>d.remove());tags=[];let named=0;for(const s of S)if(heard(s)){const d=document.createElement('div');d.className='tag';d.style.left=(off(s)+(s.shift||(s.slot?22:0))-s.w/2-(s.shift?20:0))/30+'%';d.style.width=(s.w+(s.shift?40:0))/30+'%';if(!s.slot||!named++){const b=document.createElement('b');b.textContent=s.m;d.append(b)}$('tube').append(d);tags.push(d)}}
+
+// tuning: the scale, the knob, the keys
+const keys=PLACES.map(([n,f],i)=>{const b=document.createElement('button');b.textContent=n;const to=[14060,14070,14074,14085,14095.6,14099.2][i];b.onclick=()=>tune(to);b.to=to;$('keys').insertBefore(b,$('snd'));return b});
+let sound=null;
+function tune(f){const was=dial;dial=Math.round(Math.max(LO,Math.min(HI,f))*20)/20;$('dial').value=dial;$('needle').style.left=pos(dial)*100+'%';$('qrg').textContent=dial.toFixed(1).replace(/^(\d\d)/,'$1.');$('dial').setAttribute('aria-valuetext',dial.toFixed(1)+' kHz');$('grip').style.transform=`rotate(${(dial-LO)*60}deg)`;keys.forEach(b=>b.setAttribute('aria-pressed',Math.abs(b.to-dial)<.06));if(sound)sound.move();boxes();read();if(still||Math.abs(dial-was)>1.5){redraw();hand()}}
+$('dial').oninput=e=>tune(+e.target.value);
+{const k=$('knob');let last=null,f=0;const ang=e=>{const r=k.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};
+k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);last=ang(e);f=dial};k.onpointermove=e=>{if(last==null)return;const a=ang(e);let d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;last=a;f=Math.max(LO,Math.min(HI,f+d/(2*Math.PI)*6));tune(f)};k.onpointerup=k.onpointercancel=()=>{last=null};
+k.addEventListener('wheel',e=>{e.preventDefault();tune(dial+(e.deltaY>0?.1:-.1))},{passive:false})}
+
+// the sound is made here, from the same tones that draw the waterfall
+function start(){const A=new(window.AudioContext||window.webkitAudioContext)(),out=A.createGain(),lp=A.createBiquadFilter(),hp=A.createBiquadFilter();out.gain.value=.13;lp.type='lowpass';lp.frequency.value=2900;hp.type='highpass';hp.frequency.value=150;hp.connect(lp).connect(out).connect(A.destination);
+const nb=A.createBuffer(1,A.sampleRate*2,A.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*.16;const ns=A.createBufferSource();ns.buffer=nb;ns.loop=true;ns.connect(hp);ns.start();
+const base=A.createConstantSource();base.start();const v=S.map(s=>{const o=A.createOscillator(),k=A.createGain(),gate=A.createGain();o.frequency.value=(s.f-LO)*1000;k.gain.value=0;base.connect(o.frequency);o.connect(k).connect(gate).connect(hp);o.start();return{s,o,k,gate,hz:-1,on:-1}});
+const zero=now()-A.currentTime;let done=A.currentTime;const fill=()=>{const end=A.currentTime+.3;if(done<A.currentTime)done=A.currentTime;for(;done<end;done+=.005)for(const x of v){const [hz,on]=x.s.tone(zero+done);if(on&&hz!=x.hz){x.hz=hz;x.o.frequency.setTargetAtTime((x.s.f-LO)*1000+hz,done,.002)}const a=on*x.s.a;if(Math.abs(a-x.on)>.04){x.on=a;x.k.gain.setTargetAtTime(a,done,.003)}}};
+const move=()=>{base.offset.setTargetAtTime(-(dial-LO)*1000,A.currentTime,.01);v.forEach(x=>x.gate.gain.setTargetAtTime(heard(x.s)?.5:0,A.currentTime,.01))};move();fill();const id=setInterval(fill,60);return{move,stop(){clearInterval(id);A.close()}}}
+$('snd').onclick=()=>{if(sound){sound.stop();sound=null}else sound=start();$('snd').setAttribute('aria-pressed',!!sound);$('snd').textContent=sound?'Sound off':'Sound on'};
+
+tune(14074);redraw();hand();
+if(!still){let last=0,shown=true;const eye=new IntersectionObserver(e=>{shown=e[0].isIntersecting});eye.observe(c);const go=t=>{if(shown&&t-last>48){last=t;step(now());hand();read()}requestAnimationFrame(go)};requestAnimationFrame(go)}
+
+// the card becomes a public report on GitHub: the text goes to GitHub in the address, and becomes public when the person sends it there
+$('qsl').onsubmit=e=>{e.preventDefault();const q=i=>$(i).value.trim()||'-',ver=$('ver').dataset.v||'';open('https://github.com/netrace/sdrosetta/issues/new?title='+encodeURIComponent('Tried on real equipment: '+q('q1'))+'&body='+encodeURIComponent(`**What I tried:** ${q('q1')}\n**Radio or stick, connection:** ${q('q2')}\n**Computer and system:** ${q('q3')}\n**SDRosetta version:** ${ver}\n\n**How it went:**\n${q('q4')}\n`),'_blank','noopener')};
+fetch('https://api.github.com/repos/netrace/sdrosetta/releases/latest').then(r=>r.ok?r.json():0).then(r=>{if(!r)return;for(const [id,end] of [['mac','.dmg'],['win','-Windows.exe']]){const a=r.assets.find(a=>a.name.endsWith(end));if(a&&a.browser_download_url.startsWith('https://github.com/netrace/sdrosetta/'))$(id).href=a.browser_download_url}const v=r.tag_name.replace('v','');$('ver').dataset.v=v;$('ver').textContent='Latest version: '+v+'.'}).catch(()=>{});
+}</script>
+</body>
+</html>
