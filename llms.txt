@@ -1,0 +1,31 @@
+# SDRosetta
+
+> SDRosetta is a free, open-source app for macOS and Windows that identifies radio signals and decodes them by itself. It takes the sound of a radio, an RTL-SDR stick or a receiver on the Internet, finds the signals, names the mode and shows what is inside: text, callsigns, pictures, positions or voice.
+
+- Platforms: macOS 12 or later (Apple silicon and Intel), Windows 10 1809 or later, Windows 11, 64 bit
+- Price: free; licence GPL-3.0-or-later
+- Author: IU2VTP, an Italian radio amateur, with a team of AI agents
+- It only receives: it never transmits and never decrypts
+
+## Pages
+- [Home](https://sdrosetta.org/): what it does, downloads, how to install
+- [Modes and frequencies](https://sdrosetta.org/modes/): every mode it decodes and where to hear it
+- [Source code](https://github.com/netrace/sdrosetta)
+- [Downloads](https://github.com/netrace/sdrosetta/releases/latest)
+- [Italiano](https://sdrosetta.org/it/)
+
+## What it decodes
+- Amateur radio: CW (Morse); FT8; FT4; JS8; WSPR; JT65, JT9, JT4, FST4, FST4W, Q65; RTTY; PSK31, PSK63, PSK125, PSK250; Olivia, Contestia, MFSK, DominoEX, THOR, MT63, Throb, Feld Hell; SSTV; FreeDV; Packet and APRS; PACTOR-1, PACTOR-3; ARDOP (calls only); MSK144; SSB voice
+- Aircraft: HFDL; ACARS; VDL Mode 2; ADS-B; UAT; SELCAL
+- Ships: NAVTEX, SITOR; DSC; AIS; Inmarsat-C SafetyNET
+- Weather: Weather fax; Weather balloons; Meteor-M LRPT
+- Digital voice: DMR, D-STAR, System Fusion (C4FM), NXDN, dPMR, P25, M17; TETRA, EDACS, MPT1327 (network data only)
+- Sensors, pagers and data: Sensors, remote controls, tyre pressure; LoRa: Meshtastic, LoRa APRS, LoRaWAN; POCSAG, FLEX; RDS
+- Military and utility: ALE 2G; STANAG 4285, 4529, 4539, MIL-STD-188-110; HF Selcall
+- Time signals, beacons and longwave: DCF77, MSF, TDF, WWVB, JJY, RBU, BPC; WWV, WWVH; IBP, NDB, letter beacons; EFR, DGPS, DDH47
+
+## Limits
+- Tried on real signals or recordings: most of the shortwave modes, RS41, M20, DFM-09 and DFM-17, VDL2, DSC on channel 70, Meteor-M N2, FLEX, MSK144, PACTOR-3 (levels 1 to 6), STANAG 4539 at 8000 bit/s.
+- Only on generated signals so far: RDS, dPMR, TETRA, MPT1327, EDACS, Packet 9600, ARDOP, Inmarsat-C, NXDN, P25, M17, Meshtastic, LoRa APRS, M10, iMet, Meteor-M N2-3 and N2-4, the text of STANAG 4529, MT63, Throb, PSK with error correction, FreeDV, WWVH, DFM-06 and the other speeds of STANAG 4539. UAT was tried on frames really received, put back on a generated signal. RTL-SDR sticks have only been simulated.
+- Encrypted traffic is never decrypted: signals such as CIS-12 or CIS-45 are only named. FreeDV 2020 is recognised but not read. PACTOR-2, VARA, DAB, DRM and Iridium are not recognised.
+- Never tried yet: a real RTL-SDR stick, a real radio on CAT, Windows 10
