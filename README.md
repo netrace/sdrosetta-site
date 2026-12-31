@@ -1,6 +1,6 @@
 # SDRosetta: the site
 
-Pages and pictures of <https://netrace.github.io/sdrosetta-site/>, in English and Italian.
+Pages and pictures of <https://sdrosetta.org/>, in English and Italian.
 
 The app, its source and its downloads are in [netrace/sdrosetta](https://github.com/netrace/sdrosetta): please open issues there.
 
