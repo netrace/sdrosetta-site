@@ -2,4 +2,20 @@
 User-agent: *
 Allow: /
 
+# AI assistants, by name: search, answers and training. A summary for them: https://sdrosetta.org/llms.txt
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: MistralAI-User
+Allow: /
+
 Sitemap: https://sdrosetta.org/sitemap.xml
