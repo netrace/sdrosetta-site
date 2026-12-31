@@ -202,8 +202,8 @@ $('snd').onclick=()=>{if(sound){sound.stop();sound=null}else sound=start();$('sn
 tune(14074);redraw();hand();
 if(!still){let last=0,shown=true;const eye=new IntersectionObserver(e=>{shown=e[0].isIntersecting});eye.observe(c);const go=t=>{if(shown&&t-last>48){last=t;step(now());hand();read()}requestAnimationFrame(go)};requestAnimationFrame(go)}
 
-// the card becomes a public report on GitHub: the text goes to GitHub in the address, and becomes public when the person sends it there
-$('qsl').onsubmit=e=>{e.preventDefault();const q=i=>$(i).value.trim()||'-',ver=$('ver').dataset.v||'';open('https://github.com/netrace/sdrosetta/issues/new?title='+encodeURIComponent('Tried on real equipment: '+q('q1'))+'&body='+encodeURIComponent(`**What I tried:** ${q('q1')}\n**Radio or stick, connection:** ${q('q2')}\n**Computer and system:** ${q('q3')}\n**SDRosetta version:** ${ver}\n\n**How it went:**\n${q('q4')}\n`),'_blank','noopener')};
+// the card becomes a public report in the discussions on GitHub: the text goes to GitHub in the address, and becomes public when the person sends it there
+$('qsl').onsubmit=e=>{e.preventDefault();const q=i=>$(i).value.trim()||'-',ver=$('ver').dataset.v||'';open('https://github.com/netrace/sdrosetta/discussions/new?category=reception-reports&title='+encodeURIComponent('Tried on real equipment: '+q('q1'))+'&body='+encodeURIComponent(`**What I tried:** ${q('q1')}\n**Radio or stick, connection:** ${q('q2')}\n**Computer and system:** ${q('q3')}\n**SDRosetta version:** ${ver}\n\n**How it went:**\n${q('q4')}\n`),'_blank','noopener')};
 fetch('https://api.github.com/repos/netrace/sdrosetta/releases/latest').then(r=>r.ok?r.json():0).then(r=>{if(!r)return;for(const [id,end] of [['mac','.dmg'],['win','-Windows.exe']]){const a=r.assets.find(a=>a.name.endsWith(end));if(a&&a.browser_download_url.startsWith('https://github.com/netrace/sdrosetta/'))$(id).href=a.browser_download_url}const v=r.tag_name.replace('v','');$('ver').dataset.v=v;$('ver').textContent='Ultima versione: '+v+'.'}).catch(()=>{});
 }</script>
 </body>
