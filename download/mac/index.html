@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Download SDRosetta for Mac</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{color-scheme:light;--metal:#4a5d63;--dark:#1f2a2e;--ivory:#f7edd0;--paper:#fcf8ec;--ink:#1c2427;--red:#c8201f;--plate:"DIN Alternate",Bahnschrift,"Roboto Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.band{padding-block:clamp(36px,5vw,68px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}.band>*{width:100%;max-width:1180px;margin-inline:auto}
+a{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1{font:700 clamp(36px,5vw,58px)/1.05 var(--plate);margin:0;text-wrap:balance}p{margin:14px 0 0}
+.top{background:var(--metal);color:#fff;padding-top:0}.top a{color:var(--ivory)}.top :focus-visible{outline-color:var(--ivory)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:14px 26px}header a{text-decoration:none;padding:10px 4px}header a:hover{text-decoration:underline}
+header .who{display:flex;align-items:center;gap:10px;font:700 24px var(--plate);color:#fff;margin-right:auto}header img{border-radius:9px}
+#say{font-size:clamp(18px,1.7vw,21px)}
+main{flex:1}main p:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;max-width:100%;padding:10px 24px;border-radius:6px;font:700 20px var(--plate);text-decoration:none;overflow-wrap:anywhere;background:var(--red);color:#fff;box-shadow:0 3px 0 #7d0f0f}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7d0f0f}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:22px}.links a{padding:10px 0}
+footer{background:var(--dark);color:#d5dcdc;font-size:15px}footer a{color:var(--ivory)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section class="band top">
+<header><a class="who" href="../../"><img src="../../img/icon.png" width="42" height="42" alt="">SDRosetta</a><a href="../../">Home</a><a id="lang" href="../../it/download/mac/" lang="it">Italiano</a></header>
+<h1>SDRosetta for Mac</h1><p id="say" role="status">The latest version is on GitHub, on the page of its release. Choose the file whose name ends with .dmg.</p>
+</section>
+<main class="band">
+<p id="how" hidden></p>
+<p><a class="btn" id="get" href="https://github.com/netrace/sdrosetta/releases/latest">Go to the download</a></p>
+<div class="links"><a id="release" href="https://github.com/netrace/sdrosetta/releases/latest" hidden>What is in this version</a><a href="../../#install">How to install it</a><a href="../windows/">SDRosetta for Windows</a></div>
+</main>
+<footer class="band"><p><a href="https://github.com/netrace/sdrosetta">Source code</a> · <a href="https://github.com/netrace/sdrosetta/discussions">Discussions</a> · <a href="https://github.com/netrace/sdrosetta/blob/main/CREDITS.md">Credits and licences</a> · <a href="https://github.com/netrace/sdrosetta/releases">All versions</a> · GPL-3.0-or-later</p><p>This page counts nothing and sets no cookies. It asks GitHub which version is the latest, and the file comes from GitHub.</p></footer>
+<script>{
+// The plain link stays unless GitHub names the exact file. The mark in this step of the history keeps a return or a reload from starting it again, #again does the same for the other language.
+const $=i=>document.getElementById(i),REPO='https://github.com/netrace/sdrosetta/releases/',SAY={"starting": "Your download of SDRosetta VERSION is starting.", "again": "SDRosetta VERSION: the download does not start twice by itself.", "retry": "If it does not start, use this link:", "once_more": "To download it again, use this link:"};
+const show=(v,again)=>{$('say').textContent=SAY[again?'again':'starting'].replace('VERSION',v);$('how').textContent=SAY[again?'once_more':'retry'];$('how').hidden=false};
+const stop=new AbortController(),late=setTimeout(()=>stop.abort(),10000);let v;
+fetch('https://api.github.com/repos/netrace/sdrosetta/releases/latest',{signal:stop.signal}).then(r=>r.ok?r.json():0).then(r=>{
+clearTimeout(late);if(!r||!/^v\d+(\.\d+)*$/.test(r.tag_name))return;
+const n=r.tag_name.slice(1),name='SDRosetta-VERSION.dmg'.replace('VERSION',n),a=r.assets.find(a=>a.name===name);
+if(!a||a.browser_download_url!==REPO+'download/'+r.tag_name+'/'+name)return;
+v=n;const again=history.state==='started'||location.hash==='#again';
+$('get').href=a.browser_download_url;$('get').textContent=name;$('release').href=REPO+'tag/'+r.tag_name;$('release').hidden=false;show(v,again);$('lang').href+='#again';
+if(!again){history.replaceState('started','');location.href=a.browser_download_url}
+}).catch(()=>{});
+addEventListener('pageshow',e=>{if(e.persisted&&v)show(v,true)});
+}</script>
+</body>
+</html>

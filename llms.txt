@@ -12,7 +12,9 @@
 - [Modes and frequencies](https://sdrosetta.org/modes/): every mode it decodes and where to hear it
 - [How the teams work](https://sdrosetta.org/team/): the AI agents behind it, how a ticket becomes a version, and the limits of this way of working
 - [Source code](https://github.com/netrace/sdrosetta)
-- [Downloads](https://github.com/netrace/sdrosetta/releases/latest)
+- [Download for Mac](https://sdrosetta.org/download/mac/): always the latest version
+- [Download for Windows](https://sdrosetta.org/download/windows/): always the latest version
+- [Release notes and all the files of the latest version](https://github.com/netrace/sdrosetta/releases/latest)
 - [Italiano](https://sdrosetta.org/it/)
 
 ## What it decodes
